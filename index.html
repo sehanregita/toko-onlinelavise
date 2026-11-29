@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAVISÉ FASHION | Fashion Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">LAVISÉ<span> FASHION</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#produk">Produk</a>
+        <a href="#about">Tentang</a>
+        <a href="#reviews">Ulasan</a>
+        <a href="#lokasi">Lokasi</a>
+    </nav>
+
+    <button class="cart-button" onclick="bukaKeranjang()">
+        🛍️ Keranjang (<span id="jumlahKeranjang">0</span>)
+    </button>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tagline">YOUR STYLE, YOUR STORY</span>
+        <h1>Discover Your<br><span>Perfect Style</span></h1>
+        <p>
+            Temukan koleksi fashion kekinian dengan desain
+            stylish, nyaman, dan harga terjangkau.
+        </p>
+        <a href="#produk" class="btn">Belanja Sekarang →</a>
+    </div>
+</section>
+
+<!-- KEUNGGULAN -->
+<section class="features">
+    <div>🚚 <h3>Free Delivery</h3><p>Pengiriman praktis</p></div>
+    <div>💗 <h3>Best Quality</h3><p>Kualitas pilihan</p></div>
+    <div>✨ <h3>Trendy Style</h3><p>Model kekinian</p></div>
+    <div>💳 <h3>Easy Payment</h3><p>Pembayaran mudah</p></div>
+</section>
+
+<!-- PRODUK -->
+<section class="produk-section" id="produk">
+    <div class="section-title">
+        <span>OUR COLLECTION</span>
+        <h2>Find Your Favorite Style</h2>
+        <p>Koleksi fashion pilihan untuk melengkapi penampilanmu.</p>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput"
+        placeholder="Cari produk favoritmu..." onkeyup="cariProduk()">
+    </div>
+
+    <div class="kategori">
+        <button onclick="filterProduk('all')">Semua</button>
+        <button onclick="filterProduk('atasan')">Atasan</button>
+        <button onclick="filterProduk('bawahan')">Bawahan</button>
+        <button onclick="filterProduk('dress')">Dress</button>
+        <button onclick="filterProduk('aksesoris')">Aksesoris</button>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+
+        <div class="product-card" data-nama="Oversized Shirt" data-kategori="atasan">
+            <img src="Oversized Shirt.jpg" alt="Oversized Shirt">
+            <div class="product-info">
+                <h3>Oversized Shirt</h3>
+                <p class="price">Rp89.000</p>
+                <button onclick="lihatDetail('Oversized Shirt')">Lihat Detail</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-nama="Korean Cardigan" data-kategori="atasan">
+            <img src="Korean Cardigan.jpg" alt="Korean Cardigan">
+            <div class="product-info">
+                <h3>Korean Cardigan</h3>
+                <p class="price">Rp125.000</p>
+                <button onclick="lihatDetail('Korean Cardigan')">Lihat Detail</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-nama="Wide Leg Jeans" data-kategori="bawahan">
+            <img src="Wide Leg Jeans.jpg" alt="Wide Leg Jeans">
+            <div class="product-info">
+                <h3>Wide Leg Jeans</h3>
+                <p class="price">Rp145.000</p>
+                <button onclick="lihatDetail('Wide Leg Jeans')">Lihat Detail</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-nama="Korean Blouse" data-kategori="atasan">
+            <img src="Korean Blouse.jpg" alt="Korean Blouse">
+            <div class="product-info">
+                <h3>Korean Blouse</h3>
+                <p class="price">Rp95.000</p>
+                <button onclick="lihatDetail('Korean Blouse')">Lihat Detail</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-nama="Cargo Pants" data-kategori="bawahan">
+            <img src="Cargo Pants.jpg" alt="Cargo Pants">
+            <div class="product-info">
+                <h3>Cargo Pants</h3>
+                <p class="price">Rp115.000</p>
+                <button onclick="lihatDetail('Cargo Pants')">Lihat Detail</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-nama="Midi Skirt" data-kategori="bawahan">
+            <img src="Midi Skirt.jpg" alt="Midi Skirt">
+            <div class="product-info">
+                <h3>Midi Skirt</h3>
+                <p class="price">Rp99.000</p>
+                <button onclick="lihatDetail('Midi Skirt')">Lihat Detail</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-nama="Varsity Jacket" data-kategori="atasan">
+            <img src="Varsity jacket.jpg" alt="Varsity Jacket">
+            <div class="product-info">
+                <h3>Varsity Jacket</h3>
+                <p class="price">Rp175.000</p>
+                <button onclick="lihatDetail('Varsity Jacket')">Lihat Detail</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-nama="Basic T-Shirt" data-kategori="atasan">
+            <img src="Basic T-Shirt.jpg" alt="Basic T-Shirt">
+            <div class="product-info">
+                <h3>Basic T-Shirt</h3>
+                <p class="price">Rp65.000</p>
+                <button onclick="lihatDetail('Basic T-Shirt')">Lihat Detail</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-nama="Floral Dress" data-kategori="dress">
+            <img src="Floral Dress.jpg" alt="Floral Dress">
+            <div class="product-info">
+                <h3>Floral Dress</h3>
+                <p class="price">Rp145.000</p>
+                <button onclick="lihatDetail('Floral Dress')">Lihat Detail</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-nama="Blazer Casual" data-kategori="atasan">
+            <img src="Blazer Casual.jpg" alt="Blazer Casual">
+            <div class="product-info">
+                <h3>Blazer Casual</h3>
+                <p class="price">Rp165.000</p>
+                <button onclick="lihatDetail('Blazer Casual')">Lihat Detail</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-nama="Pleated Skirt" data-kategori="bawahan">
+            <img src="Pleated Skirt.jpg" alt="Pleated Skirt">
+            <div class="product-info">
+                <h3>Pleated Skirt</h3>
+                <p class="price">Rp105.000</p>
+                <button onclick="lihatDetail('Pleated Skirt')">Lihat Detail</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-nama="Knit Sweater" data-kategori="atasan">
+            <img src="Knit Sweater.jpg" alt="Knit Sweater">
+            <div class="product-info">
+                <h3>Knit Sweater</h3>
+                <p class="price">Rp120.000</p>
+                <button onclick="lihatDetail('Knit Sweater')">Lihat Detail</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-nama="Printed Viscose hijab" data-kategori="aksesoris">
+            <img src="Printed Viscose hijab.jpg" alt="Premium Hijab">
+            <div class="product-info">
+                <h3>Printed Viscose hijab</h3>
+                <p class="price">Rp45.000</p>
+                <button onclick="lihatDetail('Premium Hijab')">Lihat Detail</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-nama="Mini Shoulder Bag" data-kategori="aksesoris">
+            <img src="Mini Shoulder Bag.jpg" alt="Mini Shoulder Bag">
+            <div class="product-info">
+                <h3>Mini Shoulder Bag</h3>
+                <p class="price">Rp110.000</p>
+                <button onclick="lihatDetail('Mini Shoulder Bag')">Lihat Detail</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-nama="Basic Knit Top" data-kategori="atasan">
+            <img src="Basic Knit Top.jpg" alt="Basic Knit Top">
+            <div class="product-info">
+                <h3>Basic Knit Top</h3>
+                <p class="price">Rp79.000</p>
+                <button onclick="lihatDetail('Basic Knit Top')">Lihat Detail</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-nama="Casual Sneakers" data-kategori="aksesoris">
+            <img src="Casual Sneakers.jpg" alt="Casual Sneakers">
+            <div class="product-info">
+                <h3>Casual Sneakers</h3>
+                <p class="price">Rp155.000</p>
+                <button onclick="lihatDetail('Casual Sneakers')">Lihat Detail</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROMO -->
+<section class="promo">
+    <div>
+        <span>SPECIAL COLLECTION</span>
+        <h2>Upgrade Your Everyday Look</h2>
+        <p>Temukan gaya favoritmu bersama LAVISÉ FASHION.</p>
+        <a href="#produk" class="btn">Explore Collection</a>
+    </div>
+</section>
+
+<!-- TENTANG -->
+<section class="about" id="about">
+    <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800" alt="Fashion Shopping">
+    </div>
+
+    <div class="about-content">
+        <span>ABOUT US</span>
+        <h2>Welcome to LAVISÉ FASHION</h2>
+        <p>
+            LAVISÉ FASHION hadir untuk menemani penampilanmu
+            dengan koleksi pakaian modern, nyaman, dan stylish.
+            Kami percaya bahwa setiap orang memiliki gaya
+            unik untuk mengekspresikan dirinya.
+        </p>
+        <a href="#produk" class="btn">Lihat Koleksi</a>
+    </div>
+</section>
+
+<!-- ULASAN -->
+<section class="reviews" id="reviews">
+    <div class="section-title">
+        <span>CUSTOMER REVIEWS</span>
+        <h2>What They Say</h2>
+        <p>Contoh ulasan pelanggan LAVISÉ FASHION.</p>
+    </div>
+
+    <div class="review-grid">
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Model bajunya bagus dan cocok dipakai sehari-hari!"</p>
+            <h4>— Customer 1</h4>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Pilihan produknya menarik, harganya juga terjangkau."</p>
+            <h4>— Customer 2</h4>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Suka banget sama koleksinya. Simple dan fashionable."</p>
+            <h4>— Customer 3</h4>
+        </div>
+    </div>
+</section>
+
+<!-- LOKASI -->
+<section class="lokasi" id="lokasi">
+    <div class="section-title">
+        <span>VISIT OUR STORE</span>
+        <h2>Find Us in Mojokerto 📍</h2>
+        <p>Temukan lokasi LAVISÉ FASHION di Mojokerto.</p>
+    </div>
+
+    <div class="lokasi-box">
+        <div class="lokasi-info">
+            <h3>💗 LAVISÉ FASHION</h3>
+            <p>📍 Jl. Empunala, Kota Mojokerto, Jawa Timur</p>
+            <p>🛍️ Fashion Store</p>
+            <p>✨ Stylish • Trendy • Affordable</p>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Jalan+Empunala+Mojokerto+Jawa+Timur"
+            target="_blank" class="btn">Open Google Maps →</a>
+        </div>
+
+        <div class="maps">
+            <iframe
+                src="https://maps.google.com/maps?q=Jalan%20Empunala%2C%20Mojokerto%2C%20Jawa%20Timur&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="350"
+                style="border:0"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-logo">LAVISÉ FASHION</div>
+    <p>Your Style, Your Story.</p>
+
+    <div class="social-links">
+        <a href="https://instagram.com/" target="_blank">Instagram</a>
+        <a href="https://tiktok.com/" target="_blank">TikTok</a>
+        <a href="https://wa.me/6281234567890" target="_blank">WhatsApp</a>
+    </div>
+
+    <p class="copyright">
+        © 2026 LAVISÉ FASHION. All Rights Reserved.
+    </p>
+</footer>
+
+<!-- MODAL DETAIL PRODUK -->
+<div class="modal" id="detailModal">
+    <div class="modal-content">
+
+        <button class="close-modal" onclick="tutupDetail()">×</button>
+
+        <h2 id="detailNama">Detail Produk</h2>
+
+        <p id="detailHarga" class="price"></p>
+
+        <p>Deskripsi Produk:</p>
+        <p id="detailDeskripsi">
+            Produk fashion pilihan dengan desain modern,
+            nyaman digunakan, dan cocok untuk berbagai aktivitas.
+        </p>
+
+        <p>Pilih ukuran:</p>
+        <select id="ukuran">
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+        </select>
+
+        <p>Pilih warna:</p>
+        <select id="warna">
+            <option value="Cream">Cream</option>
+            <option value="Black">Black</option>
+            <option value="White">White</option>
+            <option value="Pink">Pink</option>
+            <option value="Brown">Brown</option>
+        </select>
+
+        <p>Jumlah:</p>
+        <input type="number" id="qty" value="1" min="1">
+
+        <button class="btn" onclick="tambahDariDetail()">
+            Tambahkan ke Keranjang
+        </button>
+
+    </div>
+</div>
+
+<!-- MODAL KERANJANG -->
+<div class="modal" id="cartModal">
+    <div class="modal-content cart-content">
+
+        <button class="close-modal" onclick="tutupKeranjang()">×</button>
+
+        <h2>🛍️ Keranjang Belanja</h2>
+
+        <div id="isiKeranjang"></div>
+
+        <h3 id="totalHarga">Total: Rp0</h3>
+
+        <button class="btn" onclick="checkoutWhatsApp()">
+            Checkout via WhatsApp
+        </button>
+
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
